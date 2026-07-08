@@ -1,6 +1,7 @@
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { molecules } from '@/data/molecules'
 import { dropTargets } from '@/data/dropTargets'
+import { preloadTextures } from '@/utils/materials'
 
 const ORGANELLE_MODELS = [
   'CellOuterWall.glb',
@@ -60,6 +61,7 @@ export async function preloadAllAssets(
   const urls = uniqueUrls()
   const report: AssetLoadReport = { loaded: [], failed: [] }
   let completed = 0
+  const totalSteps = urls.length + 1
 
   await Promise.all(
     urls.map(async (url) => {
@@ -73,10 +75,23 @@ export async function preloadAllAssets(
         })
       } finally {
         completed += 1
-        onProgress?.(completed, urls.length)
+        onProgress?.(completed, totalSteps)
       }
     })
   )
+
+  try {
+    await preloadTextures()
+    report.loaded.push('textures')
+  } catch (err) {
+    report.failed.push({
+      url: 'textures',
+      error: err instanceof Error ? err.message : String(err),
+    })
+  } finally {
+    completed += 1
+    onProgress?.(completed, totalSteps)
+  }
 
   return report
 }

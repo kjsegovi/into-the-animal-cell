@@ -13,6 +13,6 @@
 
 ### Non-obvious notes
 - The app renders WebGL. Verifying real changes requires loading it in a browser (WebGL works in the VM's Chrome) — a headless HTTP 200 check is not sufficient proof the 3D scene renders.
-- On startup the app preloads all `.glb` models and textures from `public/assets/` and shows a loading overlay until done; wait for it to reach 100% before the 3D cell scene and quest UI appear.
+- On startup the app preloads all `.glb` models from `public/assets/` and Unity-exported textures used by organelle materials; a loading overlay shows until done.
 - Vite build warns that the JS chunk is >500 kB (Three.js). This is expected and not an error.
 - Path alias `@/` maps to `src/` (configured in both `vite.config.ts` and `tsconfig.json`).

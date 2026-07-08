@@ -40,7 +40,7 @@ function ExteriorEnvironment() {
       {/* Subtle warm rim from behind for depth */}
       <directionalLight position={[0, 5, -10]} intensity={0.2} color="#DDA0A0" />
 
-      {/* No fog or background for exterior — plain black */}
+      <ExteriorParticles />
     </>
   )
 }

@@ -6,6 +6,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { LocationId } from '@/types'
 import { useGameStore } from '@/systems/store'
 import { labelDistanceFactors, organelleLabelStyle } from '@/data/sceneLabels'
+import { applyOrganelleMaterials, updateAnimatedMaterials } from '@/utils/materials'
 
 const gltfLoader = new GLTFLoader()
 
@@ -30,13 +31,21 @@ function setMeshesHighlight(root: THREE.Object3D, active: boolean) {
     if (!(child instanceof THREE.Mesh)) return
     const materials = Array.isArray(child.material) ? child.material : [child.material]
     for (const mat of materials) {
-      if (!(mat instanceof THREE.MeshStandardMaterial)) continue
-      if (active) {
-        mat.emissive.set('#2266aa')
-        mat.emissiveIntensity = 0.45
-      } else {
-        mat.emissive.set('#000000')
-        mat.emissiveIntensity = 0
+      if (mat instanceof THREE.MeshStandardMaterial) {
+        if (active) {
+          mat.emissive.set('#2266aa')
+          mat.emissiveIntensity = 0.45
+        } else {
+          mat.emissive.set('#000000')
+          mat.emissiveIntensity = 0
+        }
+        continue
+      }
+      if (mat instanceof THREE.ShaderMaterial && mat.uniforms.uRimColor) {
+        mat.uniforms.uRimColor.value.set(active ? '#64c8ff' : '#a0d0ff')
+        if (mat.uniforms.uRimPower) {
+          mat.uniforms.uRimPower.value = active ? 1.5 : 3.0
+        }
       }
     }
   })
@@ -102,6 +111,7 @@ export function OrganelleModel({
             mat.side = THREE.DoubleSide
           }
         })
+        applyOrganelleMaterials(clone, modelFile)
         modelRef.current = clone
         setModel(clone)
       },
@@ -124,6 +134,9 @@ export function OrganelleModel({
   useFrame((state) => {
     if (!groupRef.current) return
     const t = state.clock.elapsedTime
+    if (modelRef.current) {
+      updateAnimatedMaterials(modelRef.current, t)
+    }
     if (bobSpeed > 0 && bobAmount > 0) {
       groupRef.current.position.y = initialY + Math.sin(t * bobSpeed) * bobAmount
     }

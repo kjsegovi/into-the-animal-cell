@@ -5,6 +5,7 @@ import * as THREE from 'three'
 import { MoleculeDef } from '@/types'
 import { useGameStore } from '@/systems/store'
 import { labelDistanceFactors } from '@/data/sceneLabels'
+import { applyMoleculeMaterial, updateAnimatedMaterials } from '@/utils/materials'
 
 interface MoleculeModelProps {
   molecule: MoleculeDef
@@ -36,7 +37,11 @@ export function MoleculeModel({
   const { gl } = useThree()
 
   const { scene } = useGLTF(`/assets/models/molecules/${molecule.modelFile}`)
-  const clonedScene = useMemo(() => scene.clone(true), [scene])
+  const clonedScene = useMemo(() => {
+    const clone = scene.clone(true)
+    applyMoleculeMaterial(clone, molecule.color, molecule.glowColor)
+    return clone
+  }, [scene, molecule.color, molecule.glowColor])
 
   const dragStartRef = useRef<{ x: number; y: number } | null>(null)
   const wasDragged = useRef(false)
@@ -44,6 +49,7 @@ export function MoleculeModel({
   useFrame((state) => {
     if (!groupRef.current || collected) return
     const t = state.clock.elapsedTime
+    updateAnimatedMaterials(groupRef.current, t)
 
     // Bob and rotate
     if (!isDragging) {
