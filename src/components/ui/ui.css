@@ -518,6 +518,24 @@
   color: #7AA0CC;
   line-height: 1.4;
 }
+.mc-reset-section {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(100, 200, 255, 0.15);
+}
+.mc-reset-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 100, 100, 0.4);
+  color: #ff9999;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.mc-reset-btn:hover {
+  background: rgba(255, 100, 100, 0.1);
+  border-color: rgba(255, 100, 100, 0.6);
+}
 
 .mc-achievement {
   display: flex;

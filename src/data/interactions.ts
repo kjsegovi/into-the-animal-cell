@@ -20,7 +20,16 @@ export const interactions: InteractionData = {
       defaultTitle: 'Try Again',
       defaultMessage: "The signal molecule can't be used with that.",
       targetMessages: [
-        { targetType: 'GlucoseChannel', title: 'Try Again', message: "Message indicating can't drop signal molecule onto glucose" },
+        {
+          targetType: 'GlucoseChannel',
+          title: 'Try Again',
+          message: 'The glucose channel only accepts food molecules. Use the signal molecule on the signal receptor first.',
+        },
+        {
+          targetType: 'SignalReceptor',
+          title: 'Good thinking!',
+          message: 'Drop the signal molecule here to open the glucose channel.',
+        },
       ],
     },
     {
@@ -58,7 +67,15 @@ export const interactions: InteractionData = {
       defaultTitle: 'Try Again',
       defaultMessage: "Hair pigmentation RNA can't be used with that.",
       targetMessages: [
-        { targetType: 'Ribosome', title: 'Close...', message: 'You need genetic material for a protein that will help the nerve fire -- not insulin.' },
+        { targetType: 'Ribosome', title: 'Close...', message: 'You need genetic material for a protein that will help the nerve fire — not hair pigmentation.' },
+      ],
+    },
+    {
+      moleculeType: 'RNADigestiveEnzyme',
+      defaultTitle: 'Try Again',
+      defaultMessage: "Digestive enzyme RNA can't be used with that.",
+      targetMessages: [
+        { targetType: 'Ribosome', title: 'Close...', message: 'You need genetic material for a protein that will help the nerve fire — not a digestive enzyme.' },
       ],
     },
     {

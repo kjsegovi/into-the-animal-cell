@@ -20,6 +20,7 @@ export function MissionControl() {
   const setCellMapSlot = useGameStore((s) => s.setCellMapSlot)
   const addCellMapMistake = useGameStore((s) => s.addCellMapMistake)
   const unlockAchievement = useGameStore((s) => s.unlockAchievement)
+  const resetGame = useGameStore((s) => s.resetGame)
   const [journal, setJournal] = useState('Drag organelles onto the cell diagram and answer the questions.')
   const [draggingOrganelle, setDraggingOrganelle] = useState<string | null>(null)
   const [activeQuiz, setActiveQuiz] = useState<string | null>(null)
@@ -228,6 +229,20 @@ export function MissionControl() {
                   </div>
                 )
               })}
+              <div className="mc-reset-section">
+                <button
+                  type="button"
+                  className="mc-reset-btn"
+                  onClick={() => {
+                    if (window.confirm('Reset all quest progress, inventory, and achievements?')) {
+                      resetGame()
+                      setIsOpen(false)
+                    }
+                  }}
+                >
+                  Reset Game
+                </button>
+              </div>
             </div>
           )}
 
