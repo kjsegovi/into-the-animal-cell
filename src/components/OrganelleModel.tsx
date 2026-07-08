@@ -5,6 +5,7 @@ import * as THREE from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { LocationId } from '@/types'
 import { useGameStore } from '@/systems/store'
+import { labelDistanceFactors, organelleLabelStyle } from '@/data/sceneLabels'
 
 const gltfLoader = new GLTFLoader()
 
@@ -220,7 +221,7 @@ export function OrganelleModel({
         <Html
           position={hoverPoint}
           center
-          distanceFactor={14}
+          distanceFactor={isNavigable ? labelDistanceFactors.organelleNav : labelDistanceFactors.organelle}
           style={{ pointerEvents: 'none' }}
         >
           <div style={{
@@ -228,9 +229,9 @@ export function OrganelleModel({
               ? 'rgba(0, 40, 80, 0.92)'
               : 'rgba(10, 8, 32, 0.9)',
             color: isNavigable ? '#64C8FF' : '#fff',
-            padding: '8px 14px',
-            borderRadius: '8px',
-            fontSize: '13px',
+            padding: organelleLabelStyle.padding,
+            borderRadius: organelleLabelStyle.borderRadius,
+            fontSize: organelleLabelStyle.fontSize,
             fontFamily: "'Segoe UI', sans-serif",
             whiteSpace: 'nowrap',
             border: isNavigable
@@ -239,11 +240,15 @@ export function OrganelleModel({
             boxShadow: '0 4px 20px rgba(0,0,0,0.5)',
             pointerEvents: 'none',
           }}>
-            <strong>{displayLabel}</strong>
+            <strong style={{ fontSize: organelleLabelStyle.titleFontSize }}>{displayLabel}</strong>
             {displayDescription && (
               <div style={{
-                fontSize: '11px', opacity: 0.75, marginTop: '4px',
-                maxWidth: '220px', whiteSpace: 'normal', lineHeight: 1.4,
+                fontSize: organelleLabelStyle.descriptionFontSize,
+                opacity: 0.75,
+                marginTop: '3px',
+                maxWidth: organelleLabelStyle.descriptionMaxWidth,
+                whiteSpace: 'normal',
+                lineHeight: 1.35,
               }}>
                 {displayDescription}
               </div>

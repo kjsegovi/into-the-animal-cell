@@ -5,6 +5,7 @@ import './ui.css'
 
 export function QuestBox() {
   const questState = useGameStore((s) => s.questState)
+  const currentLocation = useGameStore((s) => s.currentLocation)
   const showQuestBox = useGameStore((s) => s.showQuestBox)
   const setShowQuestBox = useGameStore((s) => s.setShowQuestBox)
   const hintsUsed = useGameStore((s) => s.hintsUsed)
@@ -30,16 +31,18 @@ export function QuestBox() {
     }
   }
 
+  const isExterior = currentLocation === 'nervecell' || currentLocation === 'cellsurface1'
+
   if (!showQuestBox) {
     return (
-      <button className="quest-toggle" onClick={() => setShowQuestBox(true)}>
+      <button className={`quest-toggle${isExterior ? ' quest-toggle--exterior' : ''}`} onClick={() => setShowQuestBox(true)}>
         <span className="quest-toggle-icon">?</span>
       </button>
     )
   }
 
   return (
-    <div className="quest-box">
+    <div className={`quest-box${isExterior ? ' quest-box--exterior' : ''}`}>
       <div className="quest-box-header">
         <span className="quest-box-title">
           {isComplete ? 'All Quests Complete!' : `Quest ${questState.currentQuestIndex + 1} of ${quests.length}`}

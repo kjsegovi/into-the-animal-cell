@@ -8,6 +8,7 @@ export const molecules: MoleculeDef[] = [
     description: 'A sugar molecule — the primary source of energy for cells.',
     color: '#FFD700',
     glowColor: '#FFA500',
+    scale: 0.4,
   },
   {
     type: 'ATP',
@@ -32,6 +33,7 @@ export const molecules: MoleculeDef[] = [
     description: 'A chemical messenger used for cell communication.',
     color: '#9B59B6',
     glowColor: '#8E44AD',
+    scale: 0.4,
   },
   {
     type: 'RNA',
