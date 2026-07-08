@@ -3,6 +3,8 @@ import { LocationId } from '@/types'
 export interface NavigationSurface {
   targetLocation: LocationId
   prompt: string
+  /** Invisible click sphere radius (world units) for reliable navigation from wide camera */
+  hitRadius?: number
 }
 
 /**
@@ -16,12 +18,14 @@ export const navigationSurfaces: Partial<
     'CellOuterWall.glb': {
       targetLocation: 'cellsurface1',
       prompt: 'Click to move closer to the cell surface',
+      hitRadius: 8,
     },
   },
   cytosol1: {
     'CellInnerWall.glb': {
       targetLocation: 'cellsurface1',
       prompt: 'Click to return to the cell surface',
+      hitRadius: 6,
     },
   },
 }

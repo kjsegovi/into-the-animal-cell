@@ -70,6 +70,8 @@ export function CameraController() {
     toTarget: new THREE.Vector3(),
     currentPos: new THREE.Vector3(),
     currentTarget: new THREE.Vector3(),
+    fromFov: 55,
+    toFov: 55,
     baseFov: 55,
     progress: 1,
     orbitAngle: 0,
@@ -93,6 +95,8 @@ export function CameraController() {
     s.toTarget.copy(locCam.target);
     s.fromPos.copy(locCam.position);
     s.fromTarget.copy(locCam.target);
+    s.fromFov = locCam.fov;
+    s.toFov = locCam.fov;
     s.baseFov = locCam.fov;
     s.progress = 1;
     s.transitionActive = false;
@@ -130,18 +134,19 @@ export function CameraController() {
     const s = animState.current;
     const cam = cameraRef.current as THREE.PerspectiveCamera;
 
-    // Bake any in-progress orbit before transitioning
+    // Bake orbit into base pose, then reset so each location uses its canonical view
     s.orbitAngle = bakeOrbitIntoBase(s.currentPos, s.currentTarget, s.orbitAngle);
+    s.orbitAngle = 0;
 
     s.fromPos.copy(s.currentPos);
     s.fromTarget.copy(s.currentTarget);
     s.toPos.copy(locCam.position);
     s.toTarget.copy(locCam.target);
+    s.fromFov = cam.fov;
+    s.toFov = locCam.fov;
+    s.baseFov = locCam.fov;
     s.progress = 0;
     s.transitionActive = true;
-    s.baseFov = locCam.fov;
-    cam.fov = locCam.fov;
-    cam.updateProjectionMatrix();
   }, [currentLocation]);
 
   // Reset on game reset
@@ -236,7 +241,7 @@ export function CameraController() {
 
     if (s.progress < 1) {
       const dist = s.fromPos.distanceTo(s.toPos);
-      const speed = Math.max(0.4, 1.2 / Math.max(dist / 10, 1));
+      const speed = Math.max(0.55, 1.6 / Math.max(dist / 10, 1));
       s.progress = Math.min(s.progress + dt * speed, 1);
 
       const t = s.progress;
@@ -244,6 +249,8 @@ export function CameraController() {
 
       s.currentPos.lerpVectors(s.fromPos, s.toPos, ease);
       s.currentTarget.lerpVectors(s.fromTarget, s.toTarget, ease);
+      cam.fov = THREE.MathUtils.lerp(s.fromFov, s.toFov, ease);
+      cam.updateProjectionMatrix();
 
       if (s.progress >= 1 && s.transitionActive) {
         s.transitionActive = false;

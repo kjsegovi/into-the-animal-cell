@@ -23,6 +23,8 @@ interface OrganelleModelProps {
   /** When set, clicking the model navigates to this location */
   navigateTo?: LocationId
   navigationPrompt?: string
+  /** World-space click proxy radius for navigable surfaces */
+  navigationHitRadius?: number
 }
 
 function setMeshesHighlight(root: THREE.Object3D, active: boolean) {
@@ -55,6 +57,7 @@ export function OrganelleModel({
   rotateSpeed = 0,
   navigateTo,
   navigationPrompt,
+  navigationHitRadius = 6,
 }: OrganelleModelProps) {
   const groupRef = useRef<THREE.Group>(null)
   const modelRef = useRef<THREE.Object3D | null>(null)
@@ -207,12 +210,23 @@ export function OrganelleModel({
 
   return (
     <group ref={groupRef} position={position} rotation={rotation}>
+      {isNavigable && (
+        <mesh
+          onClick={handleClick}
+          onPointerOver={handlePointerOver}
+          onPointerMove={handlePointerMove}
+          onPointerOut={handlePointerOut}
+          userData={{ isNavigable: true, navigateTo }}
+        >
+          <sphereGeometry args={[navigationHitRadius, 24, 24]} />
+          <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+        </mesh>
+      )}
+
       <group
         scale={scaleArr}
-        onClick={isNavigable ? handleClick : undefined}
-        onPointerOver={isInteractive ? handlePointerOver : undefined}
-        onPointerMove={isNavigable ? handlePointerMove : undefined}
-        onPointerOut={isInteractive ? handlePointerOut : undefined}
+        onPointerOver={!isNavigable && isInteractive ? handlePointerOver : undefined}
+        onPointerOut={!isNavigable && isInteractive ? handlePointerOut : undefined}
       >
         <primitive object={model} />
       </group>

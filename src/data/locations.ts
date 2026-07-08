@@ -22,9 +22,10 @@ export const locations: LocationDef[] = [
     label: 'Nerve Cell',
     description: 'The exterior of the nerve cell. The cell is running low on energy.',
     cameraPosition: {
-      position: [0, 4, 40],
-      target: [0, 0, 22],
-      fov: 58,
+      // Wide establishing shot — full neuron visible (Unity quest-1 start)
+      position: [0, 5, 48],
+      target: [0, 0, 26],
+      fov: 56,
     },
     organelles: ['CellOuterWall.glb', 'Sheath.glb'],
     hotspots: [],
@@ -36,9 +37,10 @@ export const locations: LocationDef[] = [
     label: 'Cell Surface',
     description: 'The surface of the cell membrane. Molecules enter and exit the cell here.',
     cameraPosition: {
-      position: [0, 4, 32],
-      target: [0, 0, 18],
-      fov: 58,
+      // Tight close-up on membrane proteins & molecules (Unity quest-1 end / quest-2 start)
+      position: [0, 2.5, 20.2],
+      target: [0.5, -0.3, 17.4],
+      fov: 42,
     },
     organelles: ['CellOuterWall.glb'],
     hotspots: [],

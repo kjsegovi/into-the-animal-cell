@@ -5,8 +5,8 @@ import { LocationId, LocationMoleculeSpawn } from '@/types'
  */
 export const locationMoleculeSpawns: Partial<Record<LocationId, LocationMoleculeSpawn[]>> = {
   cellsurface1: [
-    { type: 'Glucose', position: [2, 0.5, 18], scale: 0.4 },
-    { type: 'SignalMolecule', position: [-2, 0.5, 18.5], scale: 0.4 },
+    { type: 'Glucose', position: [2.2, 0.8, 18.2], scale: 0.55 },
+    { type: 'SignalMolecule', position: [-1.8, 0.7, 18.4], scale: 0.5 },
   ],
   cytosol1: [
     { type: 'Glucose', position: [-3, 2, 5] },

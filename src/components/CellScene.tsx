@@ -24,13 +24,12 @@ function getVisibleOrganelles(
   isHub: boolean
 ): OrganellePlacement[] {
   const pool = isExterior ? exteriorOrganelles : interiorOrganelles
-  if (isExterior || isHub) return pool
-  if (!locationOrganelles?.length) return pool.filter((o) => o.modelFile === 'CellInnerWall.glb')
-  return pool.filter(
-    (o) =>
-      locationOrganelles.includes(o.modelFile) ||
-      o.modelFile === 'CellInnerWall.glb'
-  )
+  if (isHub) return pool
+  if (locationOrganelles?.length) {
+    return pool.filter((o) => locationOrganelles.includes(o.modelFile))
+  }
+  if (isExterior) return pool
+  return pool.filter((o) => o.modelFile === 'CellInnerWall.glb')
 }
 
 export function CellScene() {
@@ -71,6 +70,7 @@ export function CellScene() {
                 interactive={!nav}
                 navigateTo={nav?.targetLocation}
                 navigationPrompt={nav?.prompt}
+                navigationHitRadius={nav?.hitRadius}
                 bobSpeed={org.bobSpeed || 0}
                 bobAmount={org.bobAmount || 0}
                 rotateSpeed={org.rotateSpeed || 0}
