@@ -4,6 +4,7 @@ import { Html } from '@react-three/drei'
 import * as THREE from 'three'
 import { DropTargetDef } from '@/data/dropTargets'
 import { useGameStore } from '@/systems/store'
+import { labelDistanceFactors } from '@/data/sceneLabels'
 import { OrganelleModel } from './OrganelleModel'
 
 interface DropTargetProps {
@@ -74,13 +75,13 @@ export function DropTarget({ target }: DropTargetProps) {
       )}
 
       {showVisual && target.label && (
-        <Html center distanceFactor={12} style={{ pointerEvents: 'none' }}>
+        <Html center distanceFactor={labelDistanceFactors.dropTarget} style={{ pointerEvents: 'none' }}>
           <div style={{
             background: 'rgba(0, 40, 80, 0.85)',
             color: '#88ccff',
-            padding: '4px 10px',
+            padding: '3px 8px',
             borderRadius: '4px',
-            fontSize: '11px',
+            fontSize: '10px',
             fontFamily: 'sans-serif',
             whiteSpace: 'nowrap',
             border: '1px solid rgba(100, 200, 255, 0.4)',

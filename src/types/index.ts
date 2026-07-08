@@ -88,6 +88,28 @@ export interface MoleculeDef {
   description: string
   color: string
   glowColor: string
+  /** Model scale multiplier (Unity localScale). Default 1. */
+  scale?: number
+}
+
+/** World placement for an organelle prefab (Unity scene object). */
+export interface OrganellePlacement {
+  modelFile: string
+  position: [number, number, number]
+  rotation: [number, number, number]
+  scale: number
+  label: string
+  description: string
+  bobSpeed?: number
+  bobAmount?: number
+  rotateSpeed?: number
+}
+
+/** Static molecule spawn at a location (Unity scene placement). */
+export interface LocationMoleculeSpawn {
+  type: MoleculeType
+  position: [number, number, number]
+  scale?: number
 }
 
 // --- Quest Types ---

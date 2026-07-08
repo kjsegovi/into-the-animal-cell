@@ -4,10 +4,12 @@ import { useGLTF, Html } from '@react-three/drei'
 import * as THREE from 'three'
 import { MoleculeDef } from '@/types'
 import { useGameStore } from '@/systems/store'
+import { labelDistanceFactors } from '@/data/sceneLabels'
 
 interface MoleculeModelProps {
   molecule: MoleculeDef
   position: [number, number, number]
+  scale?: number
   collectible?: boolean
   onCollect?: () => void
   spawnId?: string
@@ -16,6 +18,7 @@ interface MoleculeModelProps {
 export function MoleculeModel({
   molecule,
   position,
+  scale = molecule.scale ?? 1,
   collectible = true,
   onCollect,
   spawnId,
@@ -44,12 +47,13 @@ export function MoleculeModel({
 
     // Bob and rotate
     if (!isDragging) {
-      groupRef.current.position.y = position[1] + Math.sin(t * 2) * 0.15
+      groupRef.current.position.y = position[1] + Math.sin(t * 2) * 0.08 * scale
       groupRef.current.rotation.y += 0.02
     }
 
     // Scale pulse when hovered
-    const targetScale = hovered ? 1.3 : 1.0
+    const baseScale = scale
+    const targetScale = hovered ? baseScale * 1.2 : baseScale
     const currentScale = groupRef.current.scale.x
     const newScale = THREE.MathUtils.lerp(currentScale, targetScale, 0.1)
     groupRef.current.scale.setScalar(newScale)
@@ -126,7 +130,7 @@ export function MoleculeModel({
     <group ref={groupRef} position={position}>
       <primitive
         object={clonedScene}
-        scale={[1.0, 1.0, 1.0]}
+        scale={[scale, scale, scale]}
         onPointerDown={handlePointerDown}
         onPointerOver={() => {
           setHovered(true)
@@ -141,8 +145,8 @@ export function MoleculeModel({
       />
 
       {/* Glow ring */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]}>
-        <ringGeometry args={[0.4, 0.6, 32]} />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} scale={[scale, scale, scale]}>
+        <ringGeometry args={[0.25, 0.35, 32]} />
         <meshBasicMaterial
           color={molecule.glowColor}
           transparent
@@ -153,13 +157,13 @@ export function MoleculeModel({
 
       {/* Label */}
       {hovered && !isDragging && (
-        <Html center distanceFactor={8} style={{ pointerEvents: 'none' }}>
+        <Html center distanceFactor={labelDistanceFactors.molecule} style={{ pointerEvents: 'none' }}>
           <div style={{
             background: 'linear-gradient(135deg, rgba(0,0,0,0.9), rgba(0,0,0,0.7))',
             color: molecule.color,
-            padding: '6px 14px',
-            borderRadius: '6px',
-            fontSize: '13px',
+            padding: '5px 10px',
+            borderRadius: '5px',
+            fontSize: '11px',
             fontFamily: 'sans-serif',
             border: `1px solid ${molecule.color}40`,
             whiteSpace: 'nowrap',

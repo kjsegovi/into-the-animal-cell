@@ -11,6 +11,9 @@ import { HealthBar } from './components/ui/HealthBar'
 import { LocationLabel } from './components/ui/LocationLabel'
 import { useHintTimer } from './systems/hintTimer'
 import { logAssetLoadReport, preloadAllAssets } from './utils/assetPreload'
+import { locations } from './data/locations'
+
+const initialLocation = locations.find((l) => l.id === 'nervecell')!
 
 export default function App() {
   useHintTimer()
@@ -34,8 +37,8 @@ export default function App() {
 
   const cameraProps = useMemo(
     () => ({
-      position: [0, 3, 30] as [number, number, number],
-      fov: 55,
+      position: initialLocation.cameraPosition.position as [number, number, number],
+      fov: initialLocation.cameraPosition.fov ?? 55,
       near: 0.1,
       far: 250,
     }),

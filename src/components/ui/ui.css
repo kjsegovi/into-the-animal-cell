@@ -120,6 +120,29 @@
 }
 .quest-toggle-icon { font-weight: bold; }
 
+.quest-box--exterior,
+.quest-toggle--exterior {
+  transform-origin: top right;
+}
+
+.quest-box--exterior {
+  width: 280px;
+}
+
+.quest-box--exterior .quest-box-content h3 {
+  font-size: 14px;
+}
+
+.quest-box--exterior .quest-box-content p {
+  font-size: 12px;
+}
+
+.quest-toggle--exterior {
+  width: 36px;
+  height: 36px;
+  font-size: 16px;
+}
+
 /* --- Health Bar --- */
 .health-bar-container {
   position: fixed;
@@ -261,6 +284,15 @@
   margin: 0;
   max-width: 350px;
   line-height: 1.4;
+}
+
+.location-label--exterior .location-name {
+  font-size: 20px;
+}
+
+.location-label--exterior .location-description {
+  font-size: 12px;
+  max-width: 300px;
 }
 
 /* --- Alert Overlay --- */
